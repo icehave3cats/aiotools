@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b10" />
+    <title>FileFlip — แปลงไฟล์ครบจบในเบราว์เซอร์</title>
+    <meta
+      name="description"
+      content="แปลงไฟล์รูปภาพ PNG JPG WEBP BMP ICO, PDF เป็นรูป, HTML เป็น PNG, JSON CSV YAML ฟรี ทำงานในเบราว์เซอร์ ไฟล์ไม่ถูกอัปโหลดขึ้นเซิร์ฟเวอร์"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1219'/%3E%3Cpath d='M9 12h11l-3-3M23 20H12l3 3' stroke='%237cf2c1' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20">
+            <path d="M8 12h12l-3.5-3.5M24 20H12l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-name">FileFlip</span>
+        <span class="brand-sub">แปลงไฟล์</span>
+      </a>
+      <nav>
+        <a href="#convert">แปลงไฟล์</a>
+        <a href="#formats">รูปแบบที่รองรับ</a>
+        <a href="#faq">คำถามบ่อย</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">ทำงานในเบราว์เซอร์ 100%</p>
+        <h1>แปลงไฟล์<span class="grad">ครบจบ</span><br />ไม่ต้องอัปโหลดที่ไหน</h1>
+        <p class="hero-sub">
+          รูปภาพ · PDF · HTML · JSON · CSV · YAML — ลากมาวาง เลือกนามสกุลใหม่ กดแปลง แล้วดาวน์โหลด
+          ไฟล์อยู่ในเครื่องคุณเท่านั้น ไม่มีเซิร์ฟเวอร์ ไม่มีลิมิต ไม่ต้องสมัคร
+        </p>
+        <ul class="badges">
+          <li>ไฟล์ไม่ออกจากเครื่อง</li>
+          <li>แปลงได้หลายไฟล์พร้อมกัน</li>
+          <li>ดาวน์โหลดรวมเป็น ZIP</li>
+          <li>ใช้ฟรี ไม่มีลิมิต</li>
+        </ul>
+      </section>
+
+      <section id="convert" class="panel">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="ลากไฟล์มาวางหรือเลือกไฟล์">
+          <input id="fileInput" type="file" multiple hidden />
+          <div class="dz-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h2>ลากไฟล์มาวาง หรือ <span class="link">เลือกไฟล์</span></h2>
+          <p>รองรับหลายไฟล์พร้อมกัน · รูปภาพ, PDF, HTML, JSON, CSV, YAML</p>
+        </div>
+
+        <div class="options">
+          <label class="opt">
+            <span>คุณภาพ <small>JPG / WEBP</small></span>
+            <span class="opt-row">
+              <input id="quality" type="range" min="40" max="100" step="1" value="92" />
+              <output id="qualityOut">92%</output>
+            </span>
+          </label>
+          <label class="opt">
+            <span>ความกว้างสูงสุด <small>px, 0 = เดิม</small></span>
+            <input id="maxWidth" type="number" min="0" step="50" value="0" />
+          </label>
+          <label class="opt">
+            <span>สีพื้นหลัง <small>JPEG / BMP</small></span>
+            <input id="bg" type="color" value="#ffffff" />
+          </label>
+          <label class="opt">
+            <span>ความละเอียด PDF <small>DPI</small></span>
+            <select id="dpi">
+              <option value="96">96 (เบา)</option>
+              <option value="150" selected>150 (แนะนำ)</option>
+              <option value="200">200</option>
+              <option value="300">300 (คมชัด)</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="fileList" class="file-list"></div>
+
+        <div id="actions" class="actions" hidden>
+          <button id="convertAll" class="btn primary" type="button">แปลงทุกไฟล์</button>
+          <button id="downloadAll" class="btn secondary" type="button" disabled>ดาวน์โหลดทั้งหมด (ZIP)</button>
+          <button id="clearAll" class="btn ghost" type="button">ล้างรายการ</button>
+        </div>
+
+        <p class="hint">
+          เคล็ดลับ: ไฟล์ GIF / AVIF / SVG ใช้เป็นต้นทางได้ (GIF จะได้เฟรมแรก) —
+          การเข้ารหัส AVIF ยังไม่รองรับในเบราว์เซอร์ส่วนใหญ่ จึงเลือกได้เฉพาะรูปแบบที่ใช้งานได้จริง
+        </p>
+      </section>
+
+      <section id="html-tool" class="panel tool">
+        <div class="tool-head">
+          <h2>HTML → รูปภาพ</h2>
+          <p>วางโค้ด HTML หรืออัปโหลดไฟล์ .html แล้วเรนเดอร์เป็น PNG / JPG / WEBP</p>
+        </div>
+        <label class="sr-only" for="htmlSource">โค้ด HTML</label>
+        <textarea id="htmlSource" spellcheck="false" placeholder="&lt;div style=&quot;padding:48px;font-family:sans-serif;background:#0f172a;color:#fff&quot;&gt;&#10;  &lt;h1&gt;สวัสดี FileFlip&lt;/h1&gt;&#10;  &lt;p&gt;HTML นี้จะกลายเป็นรูปภาพ&lt;/p&gt;&#10;&lt;/div&gt;"></textarea>
+        <div class="tool-controls">
+          <label class="opt">
+            <span>ความกว้าง <small>px</small></span>
+            <input id="htmlWidth" type="number" min="200" max="3000" step="50" value="1200" />
+          </label>
+          <label class="opt">
+            <span>สเกล <small>ความคมชัด</small></span>
+            <select id="htmlScale">
+              <option value="1">1x</option>
+              <option value="2" selected>2x</option>
+              <option value="3">3x</option>
+            </select>
+          </label>
+          <label class="opt">
+            <span>รูปแบบ</span>
+            <select id="htmlFormat">
+              <option value="png" selected>PNG</option>
+              <option value="jpg">JPG</option>
+              <option value="webp">WEBP</option>
+            </select>
+          </label>
+          <div class="tool-buttons">
+            <button id="htmlPick" class="btn ghost" type="button">อัปโหลด .html</button>
+            <input id="htmlFile" type="file" accept=".html,.htm,text/html" hidden />
+            <button id="htmlGo" class="btn primary" type="button">แปลงเป็นรูปภาพ</button>
+          </div>
+        </div>
+        <div id="htmlResult" class="tool-result"></div>
+      </section>
+
+      <section id="formats" class="formats">
+        <h2>รูปแบบที่รองรับ</h2>
+        <p class="section-sub">ทุกอย่างแปลงในเบราว์เซอร์ด้วย Canvas, PDF.js และตัวแปลงที่เขียนขึ้นเอง</p>
+        <div class="format-grid">
+          <article class="fmt-card">
+            <h3>รูปภาพ</h3>
+            <p class="flow"><b>PNG</b><b>JPG</b><b>WEBP</b><b>BMP</b><b>ICO</b></p>
+            <p class="arrow-line">→ แปลงข้ามกันได้ทุกคู่ และรับเข้า GIF, AVIF, SVG ได้ด้วย</p>
+          </article>
+          <article class="fmt-card">
+            <h3>PDF</h3>
+            <p class="flow"><b>PDF</b> → <b>PNG</b><b>JPG</b><b>WEBP</b></p>
+            <p class="arrow-line">ทุกหน้าแยกเป็นไฟล์ของตัวเอง พร้อมเลือก DPI และความกว้าง</p>
+          </article>
+          <article class="fmt-card">
+            <h3>HTML</h3>
+            <p class="flow"><b>HTML</b> → <b>PNG</b><b>JPG</b><b>WEBP</b></p>
+            <p class="arrow-line">วางโค้ดหรืออัปโหลดไฟล์ เลือกความกว้างและสเกลได้</p>
+          </article>
+          <article class="fmt-card">
+            <h3>ข้อมูล</h3>
+            <p class="flow"><b>JSON</b><b>CSV</b><b>YAML</b><b>TXT</b></p>
+            <p class="arrow-line">JSON ↔ CSV ↔ YAML และส่งออกเป็นข้อความล้วน</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="faq">
+        <h2>คำถามที่พบบ่อย</h2>
+        <details open>
+          <summary>ไฟล์ของฉันถูกอัปโหลดไปที่ไหนไหม?</summary>
+          <p>ไม่เลย ทุกขั้นตอนทำงานในเบราว์เซอร์ของคุณ ไฟล์ไม่เคยออกจากเครื่อง ไม่มีเซิร์ฟเวอร์ให้ส่งไป และไม่มีข้อมูลถูกเก็บ</p>
+        </details>
+        <details>
+          <summary>มีลิมิตขนาดไฟล์หรือจำนวนไฟล์ไหม?</summary>
+          <p>ไม่มีลิมิตจากเว็บ แต่เบราว์เซอร์มีหน่วยความจำจำกัด ไฟล์ใหญ่หลายสิบ MB หรือ PDF หลายร้อยหน้าอาจทำให้ช้า แนะนำแบ่งแปลงทีละชุด</p>
+        </details>
+        <details>
+          <summary>ทำไม AVIF / HEIC ยังเลือกเป็นปลายทางไม่ได้?</summary>
+          <p>เบราว์เซอร์ยังไม่รองรับการเข้ารหัสสองรูปแบบนี้ผ่าน Canvas เราจึงไม่แสดงตัวเลือกที่กดแล้วพัง ส่วนขาเข้าทำได้ถ้าเบราว์เซอร์ถอดรหัสได้ (Chrome อ่าน AVIF ได้)</p>
+        </details>
+        <details>
+          <summary>แปลง HTML เป็นรูปแล้วรูปภายนอกหาย?</summary>
+          <p>รูปจากลิงก์ภายนอกจะถูกดึงมาฝังให้อัตโนมัติถ้าเว็บปลายทางอนุญาต CORS ถ้าไม่ รูปจะไม่แสดงหรือการส่งออกถูกบล็อก แนะนำให้ใช้รูปเป็น data URI</p>
+        </details>
+        <details>
+          <summary>ใช้บนมือถือได้ไหม?</summary>
+          <p>ได้ เปิดใน Chrome, Safari หรือ Edge เวอร์ชันใหม่ รองรับการเลือกไฟล์จากคลังภาพและดาวน์โหลดผลลัพธ์</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>FileFlip · แปลงไฟล์ในเบราว์เซอร์ · ไม่มีการอัปโหลด ไม่มีบัญชี ไม่มีค่าใช้จ่าย</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
